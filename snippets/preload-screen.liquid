@@ -1,13 +1,24 @@
 {%- if settings.enable_preloading_screen -%}
   <style>
+    html.preloader-active,
+    body.preloader-active,
+    html:not(.no-js):has(.preloader:not(.done)),
+    html:not(.no-js) body:has(.preloader:not(.done)) {
+      overflow: hidden !important;
+      overscroll-behavior: none;
+    }
+
+    :where(body.loaded) {
+      overflow: auto;
+    }
+
     .preloader {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: 100vw;
+      inset: 0;
+      width: 100%;
       height: 100vh;
+      height: 100dvh;
+      min-height: 100dvh;
       z-index: 999999;
       background: {{ settings.preloading_screen_bg | default: '#4e0a3a' }};
       color: {{ settings.preloading_screen_text_color | default: '#F0AEBC' }};
@@ -18,11 +29,37 @@
       gap: 1.5rem;
       transition: opacity 0.8s ease, visibility 0.8s ease;
       pointer-events: all;
+      touch-action: none;
+      overscroll-behavior: none;
     }
     .preloader.done {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+    }
+    @media (max-width: 1024px) {
+      .preloader {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 100dvh;
+        max-height: 100dvh;
+      }
+      html.preloader-active,
+      body.preloader-active,
+      html:not(.no-js):has(.preloader:not(.done)),
+      html:not(.no-js) body:has(.preloader:not(.done)) {
+        height: 100vh !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        overflow: hidden !important;
+      }
+      body.preloader-active .body-content-wrapper,
+      html:not(.no-js) body:has(.preloader:not(.done)) .body-content-wrapper {
+        height: 100vh !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        overflow: hidden !important;
+      }
     }
     .preloader-mark {
       width: 64px;
@@ -103,7 +140,16 @@
   <script>
     (function initPreloader() {
       var pre = document.getElementById('preloader');
-      if (!pre) { document.body.classList.add('loaded'); return; }
+      var html = document.documentElement;
+      var body = document.body;
+      if (!pre) {
+        html.classList.remove('preloader-active');
+        body.classList.remove('preloader-active');
+        body.classList.add('loaded');
+        return;
+      }
+      html.classList.add('preloader-active');
+      body.classList.add('preloader-active');
       var bar = pre.querySelector('.preloader-bar span');
       var p = 0;
       var tick = setInterval(function () {
@@ -116,7 +162,9 @@
         if (bar) bar.style.width = '100%';
         setTimeout(function () {
           pre.classList.add('done');
-          document.body.classList.add('loaded');
+          html.classList.remove('preloader-active');
+          body.classList.remove('preloader-active');
+          body.classList.add('loaded');
         }, 260);
       }
       var fired = false;

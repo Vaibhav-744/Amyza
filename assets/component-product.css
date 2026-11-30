@@ -2411,6 +2411,12 @@ quantity-input.disabled {
         display: none !important;
     }
 
+    .slick-counter,
+    .productView-iconZoom,
+    .productView-nav .slick-arrow {
+        display: none !important;
+    }
+
     .productView-nav .slick-arrow {
         border-radius: 0;
         top: auto;
@@ -2496,6 +2502,15 @@ quantity-input.disabled {
 
     .halo-productView-left {
         margin-bottom: 10px;
+        margin: 0 -20px !important;
+    }
+
+    .productView {
+        padding-top: 0 !important;
+    }
+
+    .product-detail_custom .productView-image.fit-unset .productView-img-container img {
+        border-radius: 0 !important;
     }
 
     .product-details.has-sidebar .halo-productView-left+.halo-productView-right {

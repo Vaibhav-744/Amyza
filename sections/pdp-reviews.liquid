@@ -200,16 +200,61 @@
     color: #b3325a;
   }
 
+  /* ── Mobile Slider Dots (hidden on desktop) ── */
+  #shopify-section-{{ section.id }} .reviews-slider-dots {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 1.25rem;
+  }
+  #shopify-section-{{ section.id }} .reviews-slider-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    background: {{ section.settings.heading_color }};
+    opacity: 0.25;
+    transition: width 0.3s ease, opacity 0.3s ease;
+  }
+  #shopify-section-{{ section.id }} .reviews-slider-dot.is-active {
+    width: 24px;
+    opacity: 1;
+  }
+
   /* ── Responsive ── */
   @media (max-width: 1100px) {
     #shopify-section-{{ section.id }} .reviews-grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
-  @media (max-width: 600px) {
+  @media (max-width: 767px) {
     #shopify-section-{{ section.id }} .reviews-grid {
-      grid-template-columns: 1fr;
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 1rem;
     }
+    #shopify-section-{{ section.id }} .reviews-grid::-webkit-scrollbar {
+      display: none;
+    }
+    #shopify-section-{{ section.id }} .review-card {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      box-sizing: border-box;
+    }
+    #shopify-section-{{ section.id }} .reviews-slider-dots {
+      display: flex;
+    }
+  }
+  @media (max-width: 600px) {
     #shopify-section-{{ section.id }} .review-form .rf-row {
       grid-template-columns: 1fr;
     }
@@ -238,7 +283,11 @@
   {%- endif -%}
 
   {%- if section.blocks.size > 0 -%}
-    <div class="reviews-grid">
+    <div
+      class="reviews-grid"
+      data-mobile-autoplay="{{ section.settings.mobile_slider_autoplay }}"
+      data-mobile-speed="{{ section.settings.mobile_autoplay_speed | default: 3 | times: 1000 }}"
+    >
       {%- for block in section.blocks -%}
         {%- if block.type == 'review' -%}
           <div class="review-card" {{ block.shopify_attributes }}>
@@ -260,6 +309,9 @@
         {%- endif -%}
       {%- endfor -%}
     </div>
+    {%- if section.settings.mobile_show_dots -%}
+      <div class="reviews-slider-dots" id="rv-dots-{{ section.id }}" role="tablist" aria-label="Reviews pagination"></div>
+    {%- endif -%}
   {%- endif -%}
 
   {%- if section.settings.show_form -%}
@@ -306,6 +358,172 @@
 
 <script>
   (function () {
+    var sectionEl = document.getElementById('pdp-reviews-{{ section.id }}');
+    if (!sectionEl) return;
+
+    /* ── Mobile Autoplay Slider ── */
+    var grid = sectionEl.querySelector('.reviews-grid');
+    var dotsWrap = document.getElementById('rv-dots-{{ section.id }}');
+    var mq = window.matchMedia('(max-width: 767px)');
+    var autoplayEnabled = grid && grid.getAttribute('data-mobile-autoplay') !== 'false';
+    var autoplaySpeed = grid ? (parseInt(grid.getAttribute('data-mobile-speed'), 10) || 3000) : 3000;
+    var activeIdx = 0;
+    var timer = null;
+    var resumeTimer = null;
+    var scrollDebounce = null;
+    var isTouching = false;
+
+    function getCards() {
+      return grid ? Array.prototype.slice.call(grid.querySelectorAll('.review-card')) : [];
+    }
+
+    function updateDots(idx) {
+      if (!dotsWrap) return;
+      var dots = dotsWrap.querySelectorAll('.reviews-slider-dot');
+      dots.forEach(function (d, i) {
+        d.classList.toggle('is-active', i === idx);
+        d.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      });
+    }
+
+    function goToSlide(idx, instant) {
+      var cards = getCards();
+      if (!grid || !cards.length) return;
+      var targetIdx = ((idx % cards.length) + cards.length) % cards.length;
+      activeIdx = targetIdx;
+      var targetCard = cards[targetIdx];
+      var left = targetCard.offsetLeft - grid.offsetLeft;
+      grid.scrollTo({ left: left, behavior: instant ? 'auto' : 'smooth' });
+      updateDots(activeIdx);
+    }
+
+    function stopAutoplay() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+      if (resumeTimer) {
+        clearTimeout(resumeTimer);
+        resumeTimer = null;
+      }
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+      if (!autoplayEnabled || !mq.matches || document.hidden || isTouching) return;
+      var cards = getCards();
+      if (cards.length <= 1) return;
+      timer = setInterval(function () {
+        if (!mq.matches || document.hidden || isTouching) return;
+        goToSlide(activeIdx + 1, false);
+      }, autoplaySpeed);
+    }
+
+    function buildDots() {
+      if (!dotsWrap) return;
+      var cards = getCards();
+      dotsWrap.innerHTML = '';
+      if (cards.length <= 1) {
+        dotsWrap.style.display = 'none';
+        return;
+      }
+      dotsWrap.style.display = '';
+      cards.forEach(function (_, i) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'reviews-slider-dot' + (i === activeIdx ? ' is-active' : '');
+        btn.setAttribute('aria-label', 'Go to review ' + (i + 1));
+        btn.setAttribute('aria-selected', i === activeIdx ? 'true' : 'false');
+        btn.addEventListener('click', function () {
+          goToSlide(i, false);
+          startAutoplay();
+        });
+        dotsWrap.appendChild(btn);
+      });
+    }
+
+    function syncIndexFromScroll() {
+      var cards = getCards();
+      if (!grid || !cards.length || !mq.matches) return;
+      var scrollLeft = grid.scrollLeft;
+      var closestIdx = 0;
+      var closestDist = Infinity;
+      cards.forEach(function (card, i) {
+        var dist = Math.abs((card.offsetLeft - grid.offsetLeft) - scrollLeft);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestIdx = i;
+        }
+      });
+      activeIdx = closestIdx;
+      updateDots(activeIdx);
+    }
+
+    if (grid) {
+      buildDots();
+      startAutoplay();
+
+      grid.addEventListener('scroll', function () {
+        if (!mq.matches) return;
+        if (scrollDebounce) clearTimeout(scrollDebounce);
+        scrollDebounce = setTimeout(syncIndexFromScroll, 80);
+      }, { passive: true });
+
+      grid.addEventListener('touchstart', function () {
+        isTouching = true;
+        stopAutoplay();
+      }, { passive: true });
+
+      grid.addEventListener('touchend', function () {
+        isTouching = false;
+        resumeTimer = setTimeout(startAutoplay, 1500);
+      }, { passive: true });
+
+      grid.addEventListener('pointerdown', function () {
+        isTouching = true;
+        stopAutoplay();
+      });
+
+      grid.addEventListener('pointerup', function () {
+        isTouching = false;
+        resumeTimer = setTimeout(startAutoplay, 1500);
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          stopAutoplay();
+        } else {
+          startAutoplay();
+        }
+      });
+
+      var onMqChange = function () {
+        if (mq.matches) {
+          buildDots();
+          startAutoplay();
+        } else {
+          stopAutoplay();
+          grid.scrollLeft = 0;
+        }
+      };
+      if (typeof mq.addEventListener === 'function') {
+        mq.addEventListener('change', onMqChange);
+      } else if (typeof mq.addListener === 'function') {
+        mq.addListener(onMqChange);
+      }
+
+      document.addEventListener('shopify:block:select', function (e) {
+        if (!sectionEl.contains(e.target) || !mq.matches) return;
+        var cards = getCards();
+        var idx = cards.indexOf(e.target);
+        if (idx !== -1) {
+          stopAutoplay();
+          goToSlide(idx, false);
+        }
+      });
+    }
+
+    /* ── Write-a-Review Form ── */
     var form = document.getElementById('rv-form-{{ section.id }}');
     if (!form) return;
 
@@ -361,7 +579,6 @@
       }
 
       /* ── Create and append new card ── */
-      var grid = document.querySelector('#pdp-reviews-{{ section.id }} .reviews-grid');
       if (grid) {
         var card = document.createElement('div');
         card.className = 'review-card rv-new';
@@ -374,6 +591,12 @@
         requestAnimationFrame(function () {
           requestAnimationFrame(function () { card.classList.add('in'); });
         });
+        if (mq.matches) {
+          activeIdx = 0;
+          buildDots();
+          goToSlide(0, false);
+          startAutoplay();
+        }
       }
 
       /* ── Feedback & reset ── */
@@ -472,6 +695,32 @@
       "id": "card_name_color",
       "label": "Reviewer Name Color",
       "default": "#7D0A50"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Slider"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_slider_autoplay",
+      "label": "Enable Autoplay on Mobile",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "mobile_autoplay_speed",
+      "label": "Autoplay Interval (seconds)",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "unit": "s",
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_show_dots",
+      "label": "Show Slider Dots on Mobile",
+      "default": true
     },
     {
       "type": "header",

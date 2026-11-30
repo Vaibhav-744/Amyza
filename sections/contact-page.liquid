@@ -1,5 +1,9 @@
 {% comment %} contact-page.liquid {% endcomment %}
 
+{%- liquid
+  assign hero_desktop_img = section.settings.hero_bg_image | default: section.settings.hero_bg_image_mobile
+-%}
+
 <style>
   #shopify-section-{{ section.id }} .contact-page-wrapper {
     background: {{ section.settings.section_bg }};
@@ -13,6 +17,35 @@
     text-align: center;
     position: relative;
     overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .contact-hero__picture,
+  #shopify-section-{{ section.id }} .contact-hero__bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  #shopify-section-{{ section.id }} .contact-hero__bg-img {
+    object-fit: cover;
+    object-position: {{ section.settings.hero_bg_position | default: 'center center' }};
+  }
+
+  #shopify-section-{{ section.id }} .contact-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: {{ section.settings.hero_bg_overlay }};
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  #shopify-section-{{ section.id }} .contact-hero__content {
+    position: relative;
+    z-index: 2;
   }
 
   #shopify-section-{{ section.id }} .contact-hero .eyebrow {
@@ -298,20 +331,67 @@
 
 <div class="contact-page-wrapper">
   <!-- ========== CONTACT HERO ========== -->
-  <section class="contact-hero">
-    <span class="contact-orb o1" aria-hidden="true"></span>
-    <span class="contact-orb o2" aria-hidden="true"></span>
-    {% if section.settings.eyebrow != blank %}
-      <p class="eyebrow" data-rise>{{ section.settings.eyebrow }}</p>
-    {% endif %}
+  <section class="contact-hero{% if hero_desktop_img != blank %} contact-hero--has-image{% endif %}">
+    {%- if hero_desktop_img != blank -%}
+      {%- if section.settings.hero_bg_image != blank and section.settings.hero_bg_image_mobile != blank -%}
+        <picture class="contact-hero__picture" aria-hidden="true">
+          <source media="(max-width: 767px)" srcset="{{ section.settings.hero_bg_image_mobile | image_url: width: 1200 }}">
+          <img
+            src="{{ section.settings.hero_bg_image | image_url: width: 2000 }}"
+            srcset="
+              {{ section.settings.hero_bg_image | image_url: width: 750 }} 750w,
+              {{ section.settings.hero_bg_image | image_url: width: 1100 }} 1100w,
+              {{ section.settings.hero_bg_image | image_url: width: 1500 }} 1500w,
+              {{ section.settings.hero_bg_image | image_url: width: 2000 }} 2000w,
+              {{ section.settings.hero_bg_image | image_url: width: 2400 }} 2400w
+            "
+            sizes="100vw"
+            alt="{{ section.settings.hero_bg_image.alt | default: section.settings.heading | strip_html | escape }}"
+            class="contact-hero__bg-img"
+            loading="eager"
+            fetchpriority="high"
+            width="{{ section.settings.hero_bg_image.width | default: 2000 }}"
+            height="{{ section.settings.hero_bg_image.height | default: 900 }}"
+          >
+        </picture>
+      {%- else -%}
+        <img
+          src="{{ hero_desktop_img | image_url: width: 2000 }}"
+          srcset="
+            {{ hero_desktop_img | image_url: width: 750 }} 750w,
+            {{ hero_desktop_img | image_url: width: 1100 }} 1100w,
+            {{ hero_desktop_img | image_url: width: 1500 }} 1500w,
+            {{ hero_desktop_img | image_url: width: 2000 }} 2000w,
+            {{ hero_desktop_img | image_url: width: 2400 }} 2400w
+          "
+          sizes="100vw"
+          alt="{{ hero_desktop_img.alt | default: section.settings.heading | strip_html | escape }}"
+          class="contact-hero__bg-img"
+          loading="eager"
+          fetchpriority="high"
+          width="{{ hero_desktop_img.width | default: 2000 }}"
+          height="{{ hero_desktop_img.height | default: 900 }}"
+        >
+      {%- endif -%}
+      <div class="contact-hero__overlay" aria-hidden="true"></div>
+    {%- else -%}
+      <span class="contact-orb o1" aria-hidden="true"></span>
+      <span class="contact-orb o2" aria-hidden="true"></span>
+    {%- endif -%}
 
-    {% if section.settings.heading != blank %}
-      <h1 data-rise="scale">{{ section.settings.heading }}</h1>
-    {% endif %}
+    <div class="contact-hero__content">
+      {% if section.settings.eyebrow != blank %}
+        <p class="eyebrow" data-rise>{{ section.settings.eyebrow }}</p>
+      {% endif %}
 
-    {% if section.settings.subheading != blank %}
-      <p class="hero-desc">{{ section.settings.subheading }}</p>
-    {% endif %}
+      {% if section.settings.heading != blank %}
+        <h1 data-rise="scale">{{ section.settings.heading }}</h1>
+      {% endif %}
+
+      {% if section.settings.subheading != blank %}
+        <p class="hero-desc">{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
   </section>
 
   <!-- ========== CONTACT BODY ========== -->
@@ -482,10 +562,43 @@
       "content": "Hero Settings"
     },
     {
+      "type": "image_picker",
+      "id": "hero_bg_image",
+      "label": "Hero Background Image (Desktop)",
+      "info": "Optional. If no image is selected, the Hero Gradient Background will be displayed."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_bg_image_mobile",
+      "label": "Hero Background Image (Mobile)",
+      "info": "Optional. Uses desktop image if left blank."
+    },
+    {
+      "type": "select",
+      "id": "hero_bg_position",
+      "label": "Hero Image Focal Point",
+      "options": [
+        { "value": "center center", "label": "Center" },
+        { "value": "top center", "label": "Top" },
+        { "value": "bottom center", "label": "Bottom" },
+        { "value": "center left", "label": "Left" },
+        { "value": "center right", "label": "Right" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "color_background",
+      "id": "hero_bg_overlay",
+      "label": "Hero Image Overlay",
+      "default": "linear-gradient(180deg, rgba(42,10,32,0.20) 0%, rgba(42,10,32,0.58) 100%)",
+      "info": "Applied only when a Hero Background Image is selected."
+    },
+    {
       "type": "color_background",
       "id": "hero_bg_gradient",
       "label": "Hero Gradient Background",
-      "default": "linear-gradient(135deg, #F0AEBC 0%, #f3d6e3 50%, #F2EDEC 100%)"
+      "default": "linear-gradient(135deg, #F0AEBC 0%, #f3d6e3 50%, #F2EDEC 100%)",
+      "info": "Displayed as fallback when no Hero Background Image is selected."
     },
     {
       "type": "text",

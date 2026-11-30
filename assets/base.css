@@ -4155,6 +4155,20 @@ body.notify-me-show .halo-notify-popup {
     font-weight: 600;
 }
 
+.site-nav-mobile .menu-lv-item .text,
+.site-nav-mobile.nav-account .header__link--account .title,
+.site-nav-mobile.nav-account .header__icon .title {
+    font-family: var(--serif);
+    color: var(--plum);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.site-nav-mobile.nav-account .customer-links .icon-wrapper svg,
+.site-nav-mobile.nav-account .header__icon .icon-wrapper .icon-wishlist {
+    fill: var(--plum) !important;
+}
+
 .menu-lv-item .icon {
     display: block;
     position: absolute;

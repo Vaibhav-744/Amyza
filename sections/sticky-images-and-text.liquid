@@ -19,17 +19,19 @@
     --sit-count: {{ slide_count | at_least: 1 }};
   }
 
-  /* ── Desktop Vertical Scroll Track driving Horizontal Motion ── */
+  /* ── Vertical Scroll Track driving Horizontal Motion (Desktop & Mobile) ── */
   #shopify-section-{{ section.id }} .sit-track {
     position: relative;
     width: 100%;
     height: calc(var(--sit-count) * {{ section.settings.scroll_height_per_slide | default: 100 }}vh);
+    height: calc(var(--sit-count) * {{ section.settings.scroll_height_per_slide | default: 100 }}dvh);
   }
 
   #shopify-section-{{ section.id }} .sit-sticky {
     position: sticky;
     top: 0;
     height: 100vh;
+    height: 100dvh;
     width: 100%;
     overflow: hidden;
     display: flex;
@@ -233,78 +235,100 @@
     border-color: {{ section.settings.dot_active_color }};
   }
 
-  /* ── Mobile Horizontal Swipe Layout (≤860px) ── */
-  #shopify-section-{{ section.id }} .sit-mobile {
-    display: none;
-  }
-
+  /* ── Mobile Sticky Scroll Layout matching Portrait Reference (≤860px) ── */
   @media (max-width: 860px) {
-    #shopify-section-{{ section.id }} .sit-media-viewport {
-      order:-1;
-    }
-    #shopify-section-{{ section.id }} .sit-track {
-      display: none;
-    }
-
-    #shopify-section-{{ section.id }} .sit-mobile {
-      display: block;
-      padding: 3.5rem 0 3rem;
+    #shopify-section-{{ section.id }} .sit-sticky {
+      top: var(--sit-mobile-header-h, 58px);
+      height: calc(100vh - var(--sit-mobile-header-h, 58px));
+      height: calc(100dvh - var(--sit-mobile-header-h, 58px));
+      align-items: stretch;
     }
 
-    #shopify-section-{{ section.id }} .sit-mobile-scroller {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      gap: 1rem;
-      padding: 0 1.25rem;
-    }
-
-    #shopify-section-{{ section.id }} .sit-mobile-scroller::-webkit-scrollbar {
-      display: none;
-    }
-
-    #shopify-section-{{ section.id }} .sit-mobile-card {
-      flex: 0 0 100%;
-      width: 100%;
-      scroll-snap-align: center;
+    #shopify-section-{{ section.id }} .sit-container {
+      max-width: 480px;
+      height: 100%;
+      padding: 1rem 1.15rem 1.2rem;
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      justify-content: space-between;
+      box-sizing: border-box;
     }
 
-    #shopify-section-{{ section.id }} .sit-mobile-media {
-      position: relative;
+    #shopify-section-{{ section.id }} .sit-grid {
+      flex: 1 1 0%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 1.05rem;
       width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: {{ section.settings.image_radius | default: 24 | at_most: 20 }}px;
-      overflow: hidden;
-      background: rgba(0, 0, 0, 0.18);
     }
 
-    #shopify-section-{{ section.id }} .sit-mobile-media img {
+    #shopify-section-{{ section.id }} .sit-media-viewport {
+      position: relative;
+      order: -1;
+      width: 100%;
+      flex: 1 1 0%;
+      min-height: 220px;
+      border-radius: {{ section.settings.mobile_image_radius | default: 20 }}px;
+    }
+
+    #shopify-section-{{ section.id }} .sit-media-strip {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      display: block;
     }
 
-    #shopify-section-{{ section.id }} .sit-mobile-text {
-      text-align: left;
-      padding: 0 0.25rem;
+    #shopify-section-{{ section.id }} .sit-media-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
     }
 
-    #shopify-section-{{ section.id }} .sit-mobile-text .sit-desc {
-      margin-left: 0;
-      margin-right: auto;
+    #shopify-section-{{ section.id }} .sit-media-overlay-title span {
+      font-size: clamp(2.1rem, 8.5vw, 3rem);
+    }
+
+    #shopify-section-{{ section.id }} .sit-text-col {
+      order: 0;
+      flex: 0 0 auto;
+      width: 100%;
       max-width: 100%;
     }
 
-    #shopify-section-{{ section.id }} .sit-mobile-dots {
+    #shopify-section-{{ section.id }} .sit-text-slide {
+      text-align: {{ section.settings.text_align | default: 'right' }};
+    }
+
+    #shopify-section-{{ section.id }} .sit-eyebrow {
+      font-size: 0.68rem;
+      margin-bottom: 0.35rem;
+    }
+
+    #shopify-section-{{ section.id }} .sit-heading {
+      font-size: clamp(1.35rem, 5.4vw, 1.75rem);
+      line-height: 1.16;
+      margin-bottom: 0.45rem;
+    }
+
+    #shopify-section-{{ section.id }} .sit-desc {
+      max-width: 100%;
+      font-size: clamp(0.86rem, 3.6vw, 0.96rem);
+      line-height: 1.5;
+    }
+
+    #shopify-section-{{ section.id }} .sit-dots {
       position: static;
+      bottom: auto;
+      right: auto;
+      left: auto;
+      transform: none;
+      flex: 0 0 auto;
       justify-content: center;
-      margin-top: 1.75rem;
+      margin-top: 0.85rem;
     }
   }
 </style>
@@ -316,9 +340,9 @@
     data-section-id="{{ section.id }}"
     data-slide-count="{{ slide_count }}"
   >
-    {%- comment -%} Desktop Scroll-Pinned Horizontal Experience {%- endcomment -%}
+    {%- comment -%} Scroll-Pinned Horizontal Experience (Desktop & Mobile) {%- endcomment -%}
     <div class="sit-track" data-sit-track>
-      <div class="sit-sticky">
+      <div class="sit-sticky" data-sit-sticky>
         <div class="sit-container">
           <div class="sit-grid">
 
@@ -402,66 +426,6 @@
         </div>
       </div>
     </div>
-
-    {%- comment -%} Mobile Horizontal Swipe Experience {%- endcomment -%}
-    <div class="sit-mobile">
-      <div class="sit-mobile-scroller" data-sit-mobile-scroller>
-        {%- for block in section.blocks -%}
-          <div class="sit-mobile-card" data-sit-mobile-slide="{{ forloop.index0 }}">
-            <div class="sit-mobile-media">
-              {%- if block.settings.image != blank -%}
-                <img
-                  src="{{ block.settings.image | image_url: width: 900 }}"
-                  alt="{{ block.settings.image.alt | default: block.settings.heading | escape }}"
-                  width="900"
-                  height="562"
-                  loading="lazy"
-                >
-              {%- else -%}
-                <img
-                  src="https://placehold.co/900x562/7D0A50/F2EDEC?text=Slide+{{ forloop.index }}"
-                  alt="{{ block.settings.heading | default: 'Feature' | escape }}"
-                  width="900"
-                  height="562"
-                >
-              {%- endif -%}
-              <div class="sit-media-scrim"></div>
-              {%- if block.settings.image_title != blank -%}
-                <div class="sit-media-overlay-title">
-                  <span>{{ block.settings.image_title }}</span>
-                </div>
-              {%- endif -%}
-            </div>
-
-            <div class="sit-mobile-text">
-              {%- if block.settings.eyebrow != blank -%}
-                <span class="sit-eyebrow">{{ block.settings.eyebrow }}</span>
-              {%- endif -%}
-              {%- if block.settings.heading != blank -%}
-                <h2 class="sit-heading">{{ block.settings.heading }}</h2>
-              {%- endif -%}
-              {%- if block.settings.description != blank -%}
-                <div class="sit-desc">{{ block.settings.description }}</div>
-              {%- endif -%}
-            </div>
-          </div>
-        {%- endfor -%}
-      </div>
-
-      {%- if slide_count > 1 -%}
-        <div class="sit-dots sit-mobile-dots" role="tablist" aria-label="Feature slides mobile">
-          {%- for block in section.blocks -%}
-            <button
-              type="button"
-              class="sit-dot{% if forloop.first %} is-active{% endif %}"
-              data-sit-mobile-dot="{{ forloop.index0 }}"
-              aria-label="Go to slide {{ forloop.index }}"
-              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-            ></button>
-          {%- endfor -%}
-        </div>
-      {%- endif -%}
-    </div>
   </sticky-images-and-text>
 {%- endif -%}
 
@@ -472,79 +436,87 @@
     class StickyImagesAndText extends HTMLElement {
       connectedCallback() {
         this.track = this.querySelector('[data-sit-track]');
+        this.sticky = this.querySelector('[data-sit-sticky]');
         this.strip = this.querySelector('[data-sit-media-strip]');
         this.textSlides = Array.from(this.querySelectorAll('[data-sit-text-slide]'));
         this.dots = Array.from(this.querySelectorAll('[data-sit-dot]'));
-        this.mobileScroller = this.querySelector('[data-sit-mobile-scroller]');
-        this.mobileSlides = Array.from(this.querySelectorAll('[data-sit-mobile-slide]'));
-        this.mobileDots = Array.from(this.querySelectorAll('[data-sit-mobile-dot]'));
         this.count = this.textSlides.length;
         this.activeIndex = 0;
         this.ticking = false;
 
+        this.updateHeaderOffset();
         if (this.count <= 1) return;
 
         this.onScroll = this.onScroll.bind(this);
-        this.updateDesktop = this.updateDesktop.bind(this);
+        this.onResize = this.onResize.bind(this);
+        this.updateScroll = this.updateScroll.bind(this);
         this.onBlockSelect = (e) => {
           if (!this.contains(e.target)) return;
           const idx = parseInt(e.target.getAttribute('data-sit-media-slide'), 10);
           if (!isNaN(idx)) {
-            this.scrollToDesktopSlide(idx);
+            this.scrollToSlide(idx);
           }
         };
 
         window.addEventListener('scroll', this.onScroll, { passive: true });
-        window.addEventListener('resize', this.onScroll, { passive: true });
+        window.addEventListener('resize', this.onResize, { passive: true });
+        window.addEventListener('load', this.onResize, { passive: true });
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', this.onResize, { passive: true });
+        }
         document.addEventListener('shopify:block:select', this.onBlockSelect);
 
         this.dots.forEach((dot, idx) => {
-          dot.addEventListener('click', () => this.scrollToDesktopSlide(idx));
+          dot.addEventListener('click', () => this.scrollToSlide(idx));
         });
 
-        if (this.mobileScroller) {
-          this.mobileScroller.addEventListener('scroll', () => {
-            const width = this.mobileScroller.clientWidth || 1;
-            const idx = Math.max(0, Math.min(this.count - 1, Math.round(this.mobileScroller.scrollLeft / width)));
-            this.setMobileActive(idx);
-          }, { passive: true });
-
-          this.mobileDots.forEach((dot, idx) => {
-            dot.addEventListener('click', () => {
-              const target = this.mobileSlides[idx];
-              if (target) {
-                this.mobileScroller.scrollTo({ left: target.offsetLeft - 20, behavior: 'smooth' });
-              }
-            });
-          });
-        }
-
-        this.updateDesktop();
+        this.updateScroll();
       }
 
       disconnectedCallback() {
         window.removeEventListener('scroll', this.onScroll);
-        window.removeEventListener('resize', this.onScroll);
+        window.removeEventListener('resize', this.onResize);
+        window.removeEventListener('load', this.onResize);
+        if (window.visualViewport) {
+          window.visualViewport.removeEventListener('resize', this.onResize);
+        }
         if (this.onBlockSelect) {
           document.removeEventListener('shopify:block:select', this.onBlockSelect);
         }
+      }
+
+      updateHeaderOffset() {
+        if (window.innerWidth <= 860) {
+          const mobileHeader = document.querySelector('.section-header-mobile');
+          const h = mobileHeader ? Math.round(mobileHeader.getBoundingClientRect().height) : 0;
+          this.style.setProperty('--sit-mobile-header-h', h + 'px');
+        } else {
+          this.style.removeProperty('--sit-mobile-header-h');
+        }
+      }
+
+      onResize() {
+        this.updateHeaderOffset();
+        this.onScroll();
       }
 
       onScroll() {
         if (this.ticking) return;
         this.ticking = true;
         requestAnimationFrame(() => {
-          this.updateDesktop();
+          this.updateScroll();
           this.ticking = false;
         });
       }
 
-      updateDesktop() {
-        if (!this.track || !this.strip || window.innerWidth <= 860) return;
+      updateScroll() {
+        if (!this.track || !this.strip) return;
 
         const rect = this.track.getBoundingClientRect();
-        const scrollable = Math.max(1, this.track.offsetHeight - window.innerHeight);
-        const scrolled = Math.max(0, Math.min(scrollable, -rect.top));
+        const stickyTop = this.sticky ? (parseFloat(getComputedStyle(this.sticky).top) || 0) : 0;
+        const stickyHeight = (this.sticky && this.sticky.offsetHeight) ? this.sticky.offsetHeight : window.innerHeight;
+        const scrollable = Math.max(1, this.track.offsetHeight - stickyHeight);
+        const scrolled = Math.max(0, Math.min(scrollable, stickyTop - rect.top));
         const rawProgress = scrolled / scrollable;
         const slidePos = rawProgress * (this.count - 1);
 
@@ -561,19 +533,14 @@
         }
       }
 
-      scrollToDesktopSlide(idx) {
+      scrollToSlide(idx) {
         if (!this.track) return;
         const trackTop = this.track.getBoundingClientRect().top + window.scrollY;
-        const scrollable = Math.max(1, this.track.offsetHeight - window.innerHeight);
-        const targetY = trackTop + (idx / Math.max(1, this.count - 1)) * scrollable;
+        const stickyTop = this.sticky ? (parseFloat(getComputedStyle(this.sticky).top) || 0) : 0;
+        const stickyHeight = (this.sticky && this.sticky.offsetHeight) ? this.sticky.offsetHeight : window.innerHeight;
+        const scrollable = Math.max(1, this.track.offsetHeight - stickyHeight);
+        const targetY = trackTop - stickyTop + (idx / Math.max(1, this.count - 1)) * scrollable;
         window.scrollTo({ top: targetY, behavior: 'smooth' });
-      }
-
-      setMobileActive(idx) {
-        this.mobileDots.forEach((el, i) => {
-          el.classList.toggle('is-active', i === idx);
-          el.setAttribute('aria-selected', i === idx ? 'true' : 'false');
-        });
       }
     }
 
@@ -606,7 +573,7 @@
       "step": 10,
       "unit": "vh",
       "default": 100,
-      "info": "Controls how much vertical scroll transitions each horizontal slide on desktop."
+      "info": "Controls how much vertical scroll transitions each horizontal slide."
     },
     {
       "type": "header",
@@ -633,6 +600,16 @@
       "step": 2,
       "unit": "px",
       "default": 24
+    },
+    {
+      "type": "range",
+      "id": "mobile_image_radius",
+      "label": "Mobile Image Corner Radius (px)",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
     },
     {
       "type": "range",
@@ -667,7 +644,7 @@
     {
       "type": "select",
       "id": "text_align",
-      "label": "Text Alignment (Desktop)",
+      "label": "Text Alignment",
       "default": "right",
       "options": [
         { "value": "left", "label": "Left" },
