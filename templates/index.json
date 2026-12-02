@@ -319,7 +319,7 @@
         "image_text_6RdzHP": {
           "type": "image_text",
           "settings": {
-            "icon": "shopify://shop_images/drop-energy-fuel-svgrepo-com.svg",
+            "icon": "shopify://shop_images/water-droplet-icon.svg",
             "title": "<p>HYDRATE</p>",
             "description": "<p>Tremella Mushroom & Aloe Vera drench thirsty skin.</p>"
           }
@@ -327,7 +327,7 @@
         "image_text_AadaUb": {
           "type": "image_text",
           "settings": {
-            "icon": "shopify://shop_images/leaf-svgrepo-com.svg",
+            "icon": "shopify://shop_images/green-leaf-icon.svg",
             "title": "<p>SOOTHE</p>",
             "description": "<p>Centella Asiatica (Pegaga) calms and restores.</p>"
           }
@@ -335,7 +335,7 @@
         "image_text_qr6ciB": {
           "type": "image_text",
           "settings": {
-            "icon": "shopify://shop_images/sparkles-svgrepo-com.svg",
+            "icon": "shopify://shop_images/pink-sparkle-icon.svg",
             "title": "<p>GLOW</p>",
             "description": "<p>Saffron & Turmeric awaken unparalleled radiance.</p>"
           }
