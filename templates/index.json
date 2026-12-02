@@ -665,15 +665,6 @@
     "botanicals_JzPkmR": {
       "type": "botanicals",
       "blocks": {
-        "botanical_fKVARY": {
-          "type": "botanical",
-          "settings": {
-            "image": "shopify://shop_images/2.png",
-            "fallback_bg": "linear-gradient(135deg,#9F9F46,#7D0A50)",
-            "title": "Holy Basil",
-            "description": "The bridge between cultures — soothing, timeless."
-          }
-        },
         "botanical_eCqRRC": {
           "type": "botanical",
           "settings": {
@@ -745,10 +736,36 @@
             "title": "Aloe Vera",
             "description": "The bridge between cultures — soothing, timeless."
           }
+        },
+        "botanical_WEXnPp": {
+          "type": "botanical",
+          "settings": {
+            "image": "shopify://shop_images/3.png",
+            "fallback_bg": "linear-gradient(135deg,#9F9F46,#7D0A50)",
+            "title": "Licorice",
+            "description": "A treasured root for a brighter, more luminous ritual."
+          }
+        },
+        "botanical_fKVARY": {
+          "type": "botanical",
+          "settings": {
+            "image": "shopify://shop_images/2.png",
+            "fallback_bg": "linear-gradient(135deg,#9F9F46,#7D0A50)",
+            "title": "Holy Basil",
+            "description": "Ayurveda’s sacred leaf. A fresh start for your daily ritual."
+          }
+        },
+        "botanical_QiEU6H": {
+          "type": "botanical",
+          "settings": {
+            "image": "shopify://shop_images/1.png",
+            "fallback_bg": "linear-gradient(135deg,#9F9F46,#7D0A50)",
+            "title": "Lotus Flower",
+            "description": "A symbol of purity. Delicate, serene, timeless."
+          }
         }
       },
       "block_order": [
-        "botanical_fKVARY",
         "botanical_eCqRRC",
         "botanical_jDjycM",
         "botanical_WemzmL",
@@ -756,7 +773,10 @@
         "botanical_eVGAMX",
         "botanical_CyKxHi",
         "botanical_fzErJT",
-        "botanical_8YmYeH"
+        "botanical_8YmYeH",
+        "botanical_WEXnPp",
+        "botanical_fKVARY",
+        "botanical_QiEU6H"
       ],
       "name": "Botanicals",
       "settings": {
