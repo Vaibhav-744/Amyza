@@ -162,7 +162,7 @@
             "image": "shopify://shop_images/3.png",
             "fallback_bg": "linear-gradient(135deg,#224F3C,#F2EDEC)",
             "name": "Licorice",
-            "description": "The bridge between cultures — soothing, timeless.",
+            "description": "A treasured root for a brighter, more luminous ritual.",
             "tag": "Replenishing"
           }
         },
@@ -172,8 +172,8 @@
             "image": "shopify://shop_images/1.png",
             "fallback_bg": "linear-gradient(135deg,#224F3C,#F2EDEC)",
             "name": "Lotus Flower",
-            "description": "The bridge between cultures — soothing, timeless.",
-            "tag": "Replenishing"
+            "description": "A symbol of purity. Delicate, serene, timeless.",
+            "tag": "HARMONY"
           }
         },
         "botanical_9kWe3b": {
@@ -182,7 +182,7 @@
             "image": "shopify://shop_images/2.png",
             "fallback_bg": "linear-gradient(135deg,#224F3C,#F2EDEC)",
             "name": "Holy Basil",
-            "description": "The bridge between cultures — soothing, timeless.",
+            "description": "Ayurveda’s sacred leaf. A fresh start for your daily ritual.",
             "tag": "Replenishing"
           }
         }
