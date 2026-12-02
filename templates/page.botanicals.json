@@ -60,7 +60,7 @@
         "image_fit": "contain",
         "image_max_height": 620,
         "eyebrow": "✦ The Full Apothecary",
-        "eyebrow_color": "#5A3545",
+        "eyebrow_color": "#5a3545",
         "heading": "Carefully Curated Ingredients",
         "heading_color": "#9f9f46",
         "heading_italic_color": "#7d0a50",
@@ -159,6 +159,7 @@
         "botanical_Ffe3fX": {
           "type": "botanical",
           "settings": {
+            "image": "shopify://shop_images/3.png",
             "fallback_bg": "linear-gradient(135deg,#224F3C,#F2EDEC)",
             "name": "Licorice",
             "description": "The bridge between cultures — soothing, timeless.",
@@ -168,6 +169,7 @@
         "botanical_aCdTMi": {
           "type": "botanical",
           "settings": {
+            "image": "shopify://shop_images/1.png",
             "fallback_bg": "linear-gradient(135deg,#224F3C,#F2EDEC)",
             "name": "Lotus Flower",
             "description": "The bridge between cultures — soothing, timeless.",
@@ -177,6 +179,7 @@
         "botanical_9kWe3b": {
           "type": "botanical",
           "settings": {
+            "image": "shopify://shop_images/2.png",
             "fallback_bg": "linear-gradient(135deg,#224F3C,#F2EDEC)",
             "name": "Holy Basil",
             "description": "The bridge between cultures — soothing, timeless.",
