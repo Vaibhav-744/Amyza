@@ -131,9 +131,10 @@
       flex-direction: column;
     }
     #shopify-section-{{ section.id }} .bot-grid.slick-initialized .bot-card {
-      margin: 0 8px;
+      margin: 0 4px;
       height: 100%;
       box-sizing: border-box;
+      padding:10px;
     }
     #shopify-section-{{ section.id }} .bot-grid.slick-initialized .slick-arrow {
       position: absolute;
@@ -174,6 +175,11 @@
     }
     #shopify-section-{{ section.id }} .bot-grid.slick-initialized .slick-next {
       right: 4px;
+    }
+    #shopify-section-{{ section.id }} .bot-card p {
+      font-size:.8rem;
+      line-height:1.1;
+      margin-top:10px;
     }
   }
 </style>
@@ -267,7 +273,7 @@
                     autoplay: true,
                     autoplaySpeed: 3000,
                     dots: false,
-                    arrows: true,
+                    arrows: false,
                     nextArrow: nextArrowIcon,
                     prevArrow: prevArrowIcon
                   }
@@ -280,7 +286,7 @@
                     autoplay: true,
                     autoplaySpeed: 3000,
                     dots: false,
-                    arrows: true,
+                    arrows: false,
                     nextArrow: nextArrowIcon,
                     prevArrow: prevArrowIcon
                   }
