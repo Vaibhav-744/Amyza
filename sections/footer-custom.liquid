@@ -575,6 +575,9 @@
           </ul>
         </div>
 
+        {%- comment -%} Shipping links open the shipping answers on the FAQ page {%- endcomment -%}
+        {%- assign shipping_faq_url = pages['faqs'].url | default: '/pages/faqs' | append: '#faq-group-shipping' -%}
+
         {%- comment -%} Column 2: CUSTOMER SERVICE {%- endcomment -%}
         <div class="custom-footer-col">
           <h4 class="custom-footer-col-heading">
@@ -583,12 +586,17 @@
           <ul class="custom-footer-col-list">
             {%- if section.settings.menu_2 != blank and section.settings.menu_2.links.size > 0 -%}
               {%- for link in section.settings.menu_2.links -%}
-                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- assign link_title = link.title | downcase -%}
+                {%- if link.url contains 'shipping-policy' or link_title contains 'shipping' -%}
+                  <li><a href="{{ shipping_faq_url }}">{{ link.title }}</a></li>
+                {%- else -%}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- endif -%}
               {%- endfor -%}
             {%- else -%}
               <li><a href="/pages/contact">Contact</a></li>
               <li><a href="/pages/faqs">FAQ</a></li>
-              <li><a href="/policies/shipping-policy">Shipping</a></li>
+              <li><a href="{{ shipping_faq_url }}">Shipping</a></li>
             {%- endif -%}
           </ul>
         </div>
@@ -601,11 +609,21 @@
           <ul class="custom-footer-col-list">
             {%- if section.settings.menu_3 != blank and section.settings.menu_3.links.size > 0 -%}
               {%- for link in section.settings.menu_3.links -%}
-                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- assign link_title = link.title | downcase -%}
+                {%- if link.url contains 'shipping-policy' or link_title contains 'shipping' -%}
+                  <li><a href="{{ shipping_faq_url }}">{{ link.title }}</a></li>
+                {%- else -%}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- endif -%}
               {%- endfor -%}
             {%- elsif section.settings.menu_4 != blank and section.settings.menu_4.links.size > 0 -%}
               {%- for link in section.settings.menu_4.links -%}
-                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- assign link_title = link.title | downcase -%}
+                {%- if link.url contains 'shipping-policy' or link_title contains 'shipping' -%}
+                  <li><a href="{{ shipping_faq_url }}">{{ link.title }}</a></li>
+                {%- else -%}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- endif -%}
               {%- endfor -%}
             {%- elsif shop.policies.size > 0 -%}
               {%- for policy in shop.policies -%}

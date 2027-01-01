@@ -30,11 +30,17 @@
   }
   #shopify-section-{{ section.id }} .bot-curated-grid {
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    align-items: center;
-    {%- if container == 'fullwidth' -%}
+    {%- if section.settings.image_fit == 'cover' -%}
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      gap: 0;
+    {%- elsif container == 'fullwidth' -%}
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
       gap: clamp(1.5rem, 4vw, 4rem);
     {%- else -%}
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
       gap: clamp(2rem, 5vw, 5rem);
     {%- endif -%}
   }
@@ -55,8 +61,12 @@
   }
   #shopify-section-{{ section.id }} .bot-curated-media img {
     width: 100%;
-    height: auto;
-    max-height: {{ section.settings.image_max_height }}px;
+    {%- if section.settings.image_fit == 'cover' -%}
+      height: 100%;
+    {%- else -%}
+      height: auto;
+      max-height: {{ section.settings.image_max_height }}px;
+    {%- endif -%}
     object-fit: {{ section.settings.image_fit | default: 'contain' }};
     {%- if section.settings.image_position == 'right' -%}
       object-position: right center;
@@ -79,15 +89,15 @@
     {%- else -%}
       order: 2;
       {%- if container == 'fullwidth' -%}
-        padding: 2rem clamp(2rem, 8vw, 7rem) 2rem 1rem;
+        padding: 2rem clamp(2rem, 8vw, 7rem) 2rem clamp(2rem, 5vw, 5rem);
       {%- endif -%}
     {%- endif -%}
   }
   #shopify-section-{{ section.id }} .bot-curated-eyebrow {
     display: block;
     font-family: var(--sans, 'Public Sans', sans-serif);
-    font-size: 1.05rem;
-    letter-spacing: var(--ls-body, 0);
+    font-size: .7rem;
+    letter-spacing: var(--ls-eyebrow, 0.2em);
     text-transform: uppercase;
     font-weight: 500;
     color: {{ section.settings.eyebrow_color }};
@@ -108,8 +118,8 @@
   }
   #shopify-section-{{ section.id }} .bot-curated-body {
     font-family: var(--sans, 'Public Sans', sans-serif);
-    font-size: clamp(.98rem, 1.3vw, 1.15rem);
-    line-height: 1.65;
+    font-size: 1rem;
+    line-height: 1.6;
     letter-spacing: var(--ls-body, 0);
     color: {{ section.settings.body_color }};
     max-width: 44ch;
@@ -156,13 +166,17 @@
       justify-content: center;
     }
     #shopify-section-{{ section.id }} .bot-curated-media img {
-      max-height: 400px;
+      {%- if section.settings.image_fit == 'cover' -%}
+        height: auto;
+      {%- else -%}
+        max-height: 400px;
+      {%- endif -%}
       object-position: center center;
     }
     #shopify-section-{{ section.id }} .bot-curated-text {
       order: 2 !important;
       {%- if container == 'fullwidth' -%}
-        padding: 0 1.5rem 1rem;
+        padding: {% if section.settings.image_fit == 'cover' %}1.5rem{% else %}0{% endif %} 1.5rem 1rem;
       {%- endif -%}
     }
     #shopify-section-{{ section.id }} .bot-curated-body {

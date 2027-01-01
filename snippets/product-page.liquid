@@ -722,7 +722,7 @@
                                         {%- endcase -%}
                                     {%- endfor -%}
                                 </div>
-                                {%- if video_layout == 'popup' -%}
+                                {%- if video_layout == 'popup' and section.settings.show_video_popup_button -%}
                                     <div class="productView-videoPopup">
                                         {%- for media in product.media -%}
                                             {%- case media.media_type -%}

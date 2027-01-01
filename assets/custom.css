@@ -2325,7 +2325,10 @@ h4,
         background: rgba(125, 10, 80, 0.06) !important;
         border: none !important;
         width: 36px !important;
+        min-width: 0 !important;
         height: 36px !important;
+        min-height: 0 !important;
+        padding: 0 !important;
         border-radius: 50% !important;
         display: flex !important;
         align-items: center !important;
@@ -2345,6 +2348,10 @@ h4,
 
     .search-modal__close-button svg,
     .search-modal__content .header-search-close svg {
+        position: absolute !important;
+        inset: 0 !important;
+        margin: auto !important;
+        transform: none !important;
         width: 16px !important;
         height: 16px !important;
         fill: currentColor !important;
@@ -2910,4 +2917,110 @@ h4,
     .card-product__wrapper:has(.amyza-bestseller-badge) .halo-productBadges--left {
         top: 76px;
     }
+}
+
+/* ==========================================================================
+   Botanicals & Contact — header sits over the hero, same as the Shop page
+   ========================================================================== */
+.template-embedded-hero .section-header-navigation:not(.scrolled-past-header) .header-plain--transparent .header-icons .stroke-icon svg {
+    stroke: var(--porcelain, #ffffff) !important;
+    fill: var(--porcelain, #ffffff) !important;
+}
+
+.template-embedded-hero .section-header-navigation:not(.scrolled-past-header) .header-plain--transparent .header-icons .header__icon svg,
+.template-embedded-hero .section-header-mobile:not(.scrolled-past-header) .header-mobile--transparent .header__icon svg {
+    fill: var(--porcelain, #ffffff) !important;
+}
+
+.template-embedded-hero .section-header-navigation:not(.scrolled-past-header) .header-plain--transparent .header-icons .cart-count-bubble {
+    color: var(--plum, #7D0A50) !important;
+    background-color: var(--porcelain, #ffffff) !important;
+}
+
+/* ==========================================================================
+   Product page — main picture fills the whole left half
+   ========================================================================== */
+@media (min-width: 768px) {
+    .product-details.product-detail_custom > .productView-container {
+        max-width: none;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .product-details.product-detail_custom .productView {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .product-details.product-detail_custom .halo-productView-left {
+        width: 50%;
+        min-width: 0;
+        padding: 0;
+    }
+
+    /* Column is taller than the screen: scroll to its end, then hold */
+    .product-details.product-detail_custom .productView-sticky .halo-productView-left {
+        align-self: flex-end;
+        top: auto;
+        bottom: 0;
+    }
+
+    .product-details.product-detail_custom .halo-productView-right {
+        width: 50%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 3rem clamp(1.5rem, 5vw, 5rem);
+    }
+
+    .product-details.product-detail_custom .productView-image .productView-img-container {
+        border-radius: 0;
+    }
+
+    .product-details.product-detail_custom .productView-image .productView-img-container img:not(.zoomImg) {
+        width: 100% !important;
+        max-width: none !important;
+        height: calc(100vh - 88px) !important;
+        min-height: 520px;
+        aspect-ratio: auto;
+        border-radius: 0;
+        object-fit: cover !important;
+    }
+
+    .product-details.product-detail_custom .productView-thumbnail-wrapper {
+        margin: 0;
+        padding: 16px 20px;
+    }
+}
+
+/* ==========================================================================
+   Mobile menu — one font, one weight, plum
+   ========================================================================== */
+#navigation-mobile .halo-sidebar-header .title,
+#navigation-mobile .menu-lv-item .text,
+#navigation-mobile .nav-account .header__link--account,
+#navigation-mobile .nav-account .header__link--account .title {
+    font-family: var(--serif) !important;
+    font-weight: 400 !important;
+    font-style: normal;
+    font-synthesis: none;
+    color: var(--plum) !important;
+}
+
+#navigation-mobile .halo-sidebar-header .title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    letter-spacing: 0;
+}
+
+#navigation-mobile .menu-lv-item .text,
+#navigation-mobile .nav-account .header__link--account,
+#navigation-mobile .nav-account .header__link--account .title {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+#navigation-mobile .halo-sidebar-close svg {
+    fill: var(--plum) !important;
 }

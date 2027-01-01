@@ -110,7 +110,7 @@
 </style>
 {%-liquid
     assign is_transparent = false
-    if request.page_type == 'index' or template == 'collection' or template == 'page.template-about-us-1'
+    if request.page_type == 'index' or template == 'collection' or template == 'page.template-about-us-1' or template == 'page.botanicals' or template == 'page.contact'
         if section.settings.enable_transparent
             assign header_transparent = ' header-plain--transparent'
             assign is_transparent = true
@@ -127,7 +127,7 @@
                     assign logo_transparent = block.settings.logo_transparent
                     assign check_transparent = false
                     if section.settings.enable_transparent and logo_transparent != blank
-                        if request.page_type == 'index' or template == 'collection' or template == 'page.template-about-us-1'
+                        if request.page_type == 'index' or template == 'collection' or template == 'page.template-about-us-1' or template == 'page.botanicals' or template == 'page.contact'
                             assign check_transparent = true
                         endif
                     endif

@@ -14,35 +14,72 @@
       "disabled": true,
       "settings": {}
     },
-    "image_banner_text_r7f6m7": {
-      "type": "image-banner-text",
-      "name": "Image Banner — Text",
+    "botanicals_hero": {
+      "type": "collection-hero",
+      "blocks": {
+        "ingredient_ekb3tR": {
+          "type": "ingredient",
+          "settings": {
+            "label": "Saffron"
+          }
+        },
+        "ingredient_hrUCyt": {
+          "type": "ingredient",
+          "settings": {
+            "label": "Rose"
+          }
+        },
+        "ingredient_Fabihx": {
+          "type": "ingredient",
+          "settings": {
+            "label": "Jasmine"
+          }
+        },
+        "ingredient_zUrJTr": {
+          "type": "ingredient",
+          "settings": {
+            "label": "Turmeric"
+          }
+        },
+        "ingredient_79zqxQ": {
+          "type": "ingredient",
+          "settings": {
+            "label": "Pegaga"
+          }
+        },
+        "ingredient_kaBRtE": {
+          "type": "ingredient",
+          "settings": {
+            "label": "Tremella"
+          }
+        }
+      },
+      "block_order": [
+        "ingredient_ekb3tR",
+        "ingredient_hrUCyt",
+        "ingredient_Fabihx",
+        "ingredient_zUrJTr",
+        "ingredient_79zqxQ",
+        "ingredient_kaBRtE"
+      ],
+      "name": "Botanicals Hero",
       "settings": {
-        "image": "shopify://shop_images/welcome_banner_no_text.png",
-        "fallback_bg": "#2a0a20",
-        "focal_point": "center center",
-        "aspect_ratio": "21/9",
-        "overlay": "linear-gradient(180deg, rgba(42, 10, 32, 0.2), rgba(42, 10, 32, 0.58) 100%)",
-        "align_x": "center",
-        "align_y": "center",
-        "text_align": "center",
+        "bg_image": "shopify://shop_images/stouszrqnkyszgfc7vcp.webp",
+        "bg_position": "center center",
+        "overlay_color": "#7d0a50",
+        "overlay_opacity": 50,
+        "padding_desktop": 6.5,
+        "padding_bottom_desktop": 0,
         "eyebrow": "",
-        "eyebrow_color": "#f7f4f3",
-        "heading": "Our Ingredients",
-        "heading_color": "#f2edec",
+        "eyebrow_color": "#f0aebc",
+        "heading": "<p>Our <em>Ingredients</em></p>",
+        "heading_tag": "h2",
         "heading_italic_color": "#f0aebc",
-        "heading_size_min": 2.2,
-        "heading_size_max": 4.4,
         "subtext": "",
-        "sub_color": "#f1edecd9",
-        "btn1_text": "",
-        "btn1_url": "",
-        "btn1_bg": "#7d0a50",
-        "btn1_text_color": "#f2edec",
-        "btn1_hover_bg": "#4e0a3a",
-        "btn2_text": "",
-        "btn2_url": "",
-        "btn2_color": "#f2edec"
+        "marquee_text_color": "#f0aebc",
+        "marquee_separator_color": "#eaacc966",
+        "marquee_speed": 50,
+        "pause_on_hover": true
       }
     },
     "bot_curated_main": {
@@ -53,19 +90,19 @@
         "section_bg": "#f7f4f3",
         "image_position": "left",
         "padding_top_desktop": 0,
-        "padding_bottom_desktop": 24,
+        "padding_bottom_desktop": 0,
         "padding_top_mobile": 0,
         "padding_bottom_mobile": 24,
         "image": "shopify://shop_images/golden_nectar_transparent.png",
-        "image_fit": "contain",
+        "image_fit": "cover",
         "image_max_height": 620,
         "eyebrow": "✦ The Full Apothecary",
-        "eyebrow_color": "#5a3545",
+        "eyebrow_color": "#7d0a50",
         "heading": "Carefully Curated Ingredients",
         "heading_color": "#9f9f46",
         "heading_italic_color": "#7d0a50",
         "body": "<p>Centuries of wisdom.</p><p>Each one chosen not for trend, but for the truth our grandmothers already knew: that real skin care grows from the earth.</p>",
-        "body_color": "#2a0a20",
+        "body_color": "#7a6270",
         "btn_text": "",
         "btn_url": "",
         "btn_bg": "#7d0a50",
@@ -384,7 +421,7 @@
   },
   "order": [
     "main",
-    "image_banner_text_r7f6m7",
+    "botanicals_hero",
     "bot_curated_main",
     "bot_catalogue_EKMTWa",
     "bot_promise_fJWRFk",

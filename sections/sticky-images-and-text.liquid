@@ -235,6 +235,36 @@
     border-color: {{ section.settings.dot_active_color }};
   }
 
+  /* ── Desktop: image fills its whole half, edge to edge ── */
+  @media (min-width: 861px) {
+    #shopify-section-{{ section.id }} .sit-container {
+      max-width: none;
+      padding: 0;
+    }
+    #shopify-section-{{ section.id }} .sit-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: minmax(0, 1fr);
+      gap: 0;
+      height: 100%;
+      align-items: stretch;
+    }
+    #shopify-section-{{ section.id }} .sit-media-viewport {
+      height: 100%;
+      border-radius: 0;
+    }
+    #shopify-section-{{ section.id }} .sit-media-strip {
+      height: 100%;
+    }
+    #shopify-section-{{ section.id }} .sit-media-slide {
+      height: 100%;
+      aspect-ratio: auto;
+    }
+    #shopify-section-{{ section.id }} .sit-text-col {
+      box-sizing: border-box;
+      padding: 0 clamp(2rem, 5vw, 5rem) 0 clamp(1.5rem, 4.5vw, 4rem);
+    }
+  }
+
   /* ── Mobile Sticky Scroll Layout matching Portrait Reference (≤860px) ── */
   @media (max-width: 860px) {
     #shopify-section-{{ section.id }} .sit-sticky {

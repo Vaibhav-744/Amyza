@@ -2,66 +2,29 @@
 
 <style>
   #shopify-section-{{ section.id }} .faq-section {
-    padding-top: clamp(3rem, 10vw, 5rem);
-    padding-bottom: clamp(3rem, 10vw, 5rem);
-    max-width: 1400px;
-    margin: 0 auto;
-    padding-left:  3rem !important;
-    padding-right:  3rem !important;
     background: {{ section.settings.section_bg }};
   }
 
-  /* ── Section header ── */
-  #shopify-section-{{ section.id }} .faq-header {
-    max-width: 100%;
-    margin: 0 auto clamp(3rem, 6vw, 5rem);
-    text-align: {{ section.settings.header_align }};
-  }
-  #shopify-section-{{ section.id }} .faq-header .eyebrow {
-    color: {{ section.settings.eyebrow_color }};
-  }
-  #shopify-section-{{ section.id }} .faq-header h2 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2rem, 4.4vw, 3.4rem);
-    color: {{ section.settings.heading_color }};
-    margin: .6rem 0 .8rem;
-    line-height: 1.1;
-  }
-  #shopify-section-{{ section.id }} .faq-header h2 em {
-    color: {{ section.settings.heading_italic_color }};
-  }
-  #shopify-section-{{ section.id }} .faq-header .faq-sub {
-    font-size: 1.04rem;
-    color: {{ section.settings.sub_color }};
-    line-height: 1.7;
-  }
-
-  /* ── Main two-col grid ── */
+  /* ── Layout: picture, title and links left; contact and questions right ── */
   #shopify-section-{{ section.id }} .faq-body {
-    max-width: 100%;
-    margin: 0 auto;
     display: grid;
-    grid-template-columns: 400px 1fr;
-    gap: 0 clamp(2.5rem, 5vw, 3rem);
+    grid-template-columns: minmax(0, 35fr) minmax(0, 55fr);
+    gap: clamp(40px, 9vw, 130px);
     align-items: start;
+    max-width: calc(1534px + 9vw);
+    margin: 0 auto;
+    padding: 24px 4.5vw 90px;
   }
-
-  /* ── Left sidebar ── */
   #shopify-section-{{ section.id }} .faq-sidebar {
     position: sticky;
-    top: 6rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.6rem;
+    top: var(--faq-sticky-top, 112px);
   }
-
-  /* Image */
   #shopify-section-{{ section.id }} .faq-sidebar-img {
     width: 100%;
-    border-radius: 12px;
+    aspect-ratio: 2 / 3;
+    margin-bottom: 29px;
+    border-radius: 18px;
     overflow: hidden;
-    aspect-ratio: 3/4;
   }
   #shopify-section-{{ section.id }} .faq-sidebar-img img {
     width: 100%;
@@ -69,26 +32,92 @@
     object-fit: cover;
     display: block;
   }
+  #shopify-section-{{ section.id }} .faq-main {
+    min-width: 0;
+    padding-top: 36px;
+  }
 
-  /* Contact note */
+  /* ── Small grey labels: page title and question groups ── */
+  #shopify-section-{{ section.id }} .faq-title,
+  #shopify-section-{{ section.id }} .faq-group-label {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 18px;
+    font-weight: 600;
+    font-style: normal;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: {{ section.settings.group_label_color }};
+  }
+
+  /* ── Category links ── */
+  #shopify-section-{{ section.id }} .faq-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 24px;
+  }
+  #shopify-section-{{ section.id }} .faq-nav-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0;
+    text-transform: none;
+    color: {{ section.settings.nav_color }};
+    transition: color .25s;
+  }
+  #shopify-section-{{ section.id }} .faq-nav-btn:hover {
+    color: {{ section.settings.nav_active_color }};
+  }
+  #shopify-section-{{ section.id }} .faq-nav-btn.active {
+    color: {{ section.settings.nav_active_color }};
+    font-weight: 700;
+  }
+
+  /* ── Contact line and button ── */
   #shopify-section-{{ section.id }} .faq-contact-note {
-    font-size: .92rem;
-    line-height: 1.7;
-    color: {{ section.settings.contact_text_color }};
+    margin-bottom: 28px;
+  }
+  #shopify-section-{{ section.id }} .faq-contact-note,
+  #shopify-section-{{ section.id }} .faq-contact-note p {
+    font-size: 21px;
+    line-height: 1.6;
     font-style: italic;
+    font-weight: 300;
+    color: {{ section.settings.contact_text_color }};
+  }
+  #shopify-section-{{ section.id }} .faq-contact-note p {
+    margin: 0;
   }
   #shopify-section-{{ section.id }} .faq-contact-note a {
     color: {{ section.settings.nav_active_color }};
     text-decoration: underline;
+    text-underline-offset: 3px;
   }
-
-  /* CTA button — uses theme .btn base, colors from settings */
   #shopify-section-{{ section.id }} .faq-cta-btn {
     display: block;
-    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 24px;
+    border: 1px solid {{ section.settings.btn_border_color }};
+    border-radius: 18px;
     background: {{ section.settings.btn_bg }};
     color: {{ section.settings.btn_text_color }};
-    border-color: {{ section.settings.btn_border_color }};
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 28px;
+    letter-spacing: 0;
+    text-transform: none;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   #shopify-section-{{ section.id }} .faq-cta-btn:hover {
     background: {{ section.settings.btn_hover_bg }};
@@ -96,135 +125,92 @@
     border-color: {{ section.settings.btn_hover_bg }};
   }
 
-  /* Category nav */
-  #shopify-section-{{ section.id }} .faq-nav {
-    display: flex;
-    flex-direction: column;
-    gap: .3rem;
+  /* ── Questions ── */
+  #shopify-section-{{ section.id }} .faq-group {
+    margin-top: 46px;
+    scroll-margin-top: 120px;
   }
-  #shopify-section-{{ section.id }} .faq-nav-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    text-align: left;
-    padding: .55rem .8rem;
-    border-radius: 6px;
-    font-size: .76rem;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: {{ section.settings.nav_color }};
-    transition: background .25s, color .25s;
-    font-family: var(--sans);
-  }
-  #shopify-section-{{ section.id }} .faq-nav-btn:hover,
-  #shopify-section-{{ section.id }} .faq-nav-btn.active {
-    background: rgba(125, 10, 80,.08);
-    color: {{ section.settings.nav_active_color }};
-  }
-
-  /* ── FAQ groups (right col) ── */
-  #shopify-section-{{ section.id }} .faq-groups {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
+  #shopify-section-{{ section.id }} .faq-groups .faq-group:first-child {
+    margin-top: 52px;
   }
   #shopify-section-{{ section.id }} .faq-group-label {
-    font-size: .7rem;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-    color: {{ section.settings.group_label_color }};
-    margin-bottom: 1rem;
-    padding-bottom: .6rem;
-    border-bottom: 1px solid {{ section.settings.divider_color }};
-  }
-
-  /* ── Accordion ── */
-  #shopify-section-{{ section.id }} .faq-item {
-    border-bottom: 1px solid {{ section.settings.divider_color }};
+    margin-bottom: 10px;
   }
   #shopify-section-{{ section.id }} .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
     list-style: none;
     cursor: pointer;
-    padding: 1.05rem 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: .97rem;
+    padding: 11px 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 23px;
     color: {{ section.settings.question_color }};
-    font-weight: 500;
-    gap: 1rem;
     transition: color .25s;
   }
-  #shopify-section-{{ section.id }} .faq-item summary::-webkit-details-marker { display: none; }
-  #shopify-section-{{ section.id }} .faq-item summary:hover { color: {{ section.settings.nav_active_color }}; }
+  #shopify-section-{{ section.id }} .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
   #shopify-section-{{ section.id }} .faq-item summary::after {
     content: '+';
     flex-shrink: 0;
-    font-size: 1.3rem;
-    font-weight: 300;
-    color: {{ section.settings.nav_active_color }};
-    transition: transform .3s cubic-bezier(.16,1,.3,1);
+    font-size: 18px;
+    font-weight: 500;
     line-height: 1;
+    transition: transform .3s cubic-bezier(.16,1,.3,1);
   }
-  #shopify-section-{{ section.id }} .faq-item[open] summary::after { transform: rotate(45deg); }
-  #shopify-section-{{ section.id }} .faq-item[open] summary { color: {{ section.settings.nav_active_color }}; }
+  #shopify-section-{{ section.id }} .faq-item[open] summary::after {
+    transform: rotate(45deg);
+  }
+  #shopify-section-{{ section.id }} .faq-item summary:hover,
+  #shopify-section-{{ section.id }} .faq-item[open] summary {
+    color: {{ section.settings.nav_active_color }};
+  }
   #shopify-section-{{ section.id }} .faq-answer {
-    padding: 0 1.5rem 1.2rem 0;
-    font-size: .94rem;
-    line-height: 1.75;
+    padding: 2px 16px 16px 0;
+    font-size: 17px;
+    line-height: 1.65;
     color: {{ section.settings.answer_color }};
+  }
+  #shopify-section-{{ section.id }} .faq-answer p {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
   }
   #shopify-section-{{ section.id }} .faq-answer a {
     color: {{ section.settings.nav_active_color }};
     text-decoration: underline;
   }
 
-  /* ── Scroll offset for sticky header ── */
-  #shopify-section-{{ section.id }} .faq-group {
-    scroll-margin-top: 100px;
-  }
+  /* ── Mobile: picture, title, links, contact, questions ── */
   @media (max-width: 860px) {
     #shopify-section-{{ section.id }} .faq-body {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 64px;
+      padding: 20px 20px 56px;
     }
     #shopify-section-{{ section.id }} .faq-sidebar {
       position: static;
     }
     #shopify-section-{{ section.id }} .faq-sidebar-img {
-      max-width: 360px;
-      aspect-ratio: 3/2;
+      margin-bottom: 20px;
     }
-    #shopify-section-{{ section.id }} .faq-nav {
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: .4rem;
+    #shopify-section-{{ section.id }} .faq-main {
+      padding-top: 0;
     }
-    #shopify-section-{{ section.id }} .faq-nav-btn {
-      border: 1px solid rgba(125, 10, 80,.2);
-      border-radius: 999px;
-      padding: .45rem .9rem;
+    #shopify-section-{{ section.id }} .faq-contact-note,
+    #shopify-section-{{ section.id }} .faq-contact-note p {
+      font-size: 19.5px;
     }
-  }
-  @media (max-width: 600px) {
-    #shopify-section-{{ section.id }} .faq-section { padding: 3.5rem 1.2rem; }
+    #shopify-section-{{ section.id }} .faq-group {
+      scroll-margin-top: 80px;
+    }
   }
 </style>
 
 <section class="faq-section" id="faq-{{ section.id }}">
-
-  {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
-    <div class="faq-header reveal-up">
-      {%- if section.settings.eyebrow != blank -%}
-        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
-      {%- endif -%}
-      {%- if section.settings.heading != blank -%}
-        <h2>{{ section.settings.heading }}</h2>
-      {%- endif -%}
-      {%- if section.settings.subtext != blank -%}
-        <p class="faq-sub">{{ section.settings.subtext }}</p>
-      {%- endif -%}
-    </div>
-  {%- endif -%}
 
   {%- comment -%} Collect unique categories from blocks {%- endcomment -%}
   {%- assign categories = '' -%}
@@ -240,30 +226,28 @@
 
   <div class="faq-body">
 
-    {%- comment -%} ── LEFT SIDEBAR ── {%- endcomment -%}
+    {%- comment -%} ── LEFT: PICTURE, TITLE, CATEGORY LINKS ── {%- endcomment -%}
     <aside class="faq-sidebar">
-
       {%- if section.settings.image != blank -%}
         <div class="faq-sidebar-img">
           <img
-            src="{{ section.settings.image | image_url: width: 600 }}"
+            src="{{ section.settings.image | image_url: width: 1400 }}"
+            srcset="
+              {{ section.settings.image | image_url: width: 750 }} 750w,
+              {{ section.settings.image | image_url: width: 1100 }} 1100w,
+              {{ section.settings.image | image_url: width: 1400 }} 1400w
+            "
+            sizes="(max-width: 860px) 100vw, 35vw"
             alt="{{ section.settings.image.alt | default: 'FAQ' | escape }}"
             width="600"
-            height="800"
+            height="900"
             loading="lazy"
           >
         </div>
       {%- endif -%}
 
-      {%- if section.settings.contact_note != blank -%}
-        <div class="faq-contact-note">{{ section.settings.contact_note }}</div>
-      {%- endif -%}
-
-      {%- if section.settings.btn_text != blank -%}
-        <a
-          href="{{ section.settings.btn_url | default: '#' }}"
-          class="btn btn-wide faq-cta-btn"
-        >{{ section.settings.btn_text }}</a>
+      {%- if section.settings.heading != blank -%}
+        <h2 class="faq-title">{{ section.settings.heading }}</h2>
       {%- endif -%}
 
       {%- if category_list.size > 1 -%}
@@ -279,10 +263,21 @@
           {%- endfor -%}
         </nav>
       {%- endif -%}
-
     </aside>
 
-    {%- comment -%} ── RIGHT: FAQ GROUPS ── {%- endcomment -%}
+    {%- comment -%} ── RIGHT: CONTACT, QUESTIONS ── {%- endcomment -%}
+    <div class="faq-main">
+      {%- if section.settings.contact_note != blank -%}
+        <div class="faq-contact-note">{{ section.settings.contact_note }}</div>
+      {%- endif -%}
+
+      {%- if section.settings.btn_text != blank -%}
+        <a
+          href="{{ section.settings.btn_url | default: '#' }}"
+          class="btn btn-wide faq-cta-btn"
+        >{{ section.settings.btn_text }}</a>
+      {%- endif -%}
+
     <div class="faq-groups">
       {%- for cat in category_list -%}
         {%- if cat != blank -%}
@@ -304,6 +299,7 @@
         {%- endif -%}
       {%- endfor -%}
     </div>
+    </div>
 
   </div>
 </section>
@@ -312,11 +308,23 @@
   (function () {
     var section = document.getElementById('faq-{{ section.id }}');
     if (!section) return;
+
+    /* Left column taller than the window: stick by its lower edge so the links stay reachable */
+    var sidebar = section.querySelector('.faq-sidebar');
+    function setStickyTop() {
+      var top = Math.min(112, window.innerHeight - sidebar.offsetHeight - 24);
+      sidebar.style.setProperty('--faq-sticky-top', top + 'px');
+    }
+    setStickyTop();
+    window.addEventListener('resize', setStickyTop);
+
     var navBtns = section.querySelectorAll('[data-faq-nav]');
     if (!navBtns.length) return;
 
+    var clickedAt = 0;
     navBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
+        clickedAt = Date.now();
         navBtns.forEach(function (b) { b.classList.remove('active'); });
         btn.classList.add('active');
         var target = section.querySelector('[data-faq-group="' + btn.dataset.faqNav + '"]');
@@ -329,6 +337,8 @@
 
     var groups = section.querySelectorAll('[data-faq-group]');
     var observer = new IntersectionObserver(function (entries) {
+      /* keep the clicked link highlighted while the page scrolls to it */
+      if (Date.now() - clickedAt < 1200) return;
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           var id = entry.target.dataset.faqGroup;
@@ -337,7 +347,7 @@
           });
         }
       });
-    }, { rootMargin: '-30% 0px -60% 0px' });
+    }, { rootMargin: '-120px 0px -70% 0px' });
     groups.forEach(function (g) { observer.observe(g); });
 
     /* ── Handle URL hash on page load ── */
@@ -346,10 +356,16 @@
       if (!hash) return;
       var target = document.querySelector(hash);
       if (target) {
-        /* small delay so page layout is settled */
-        setTimeout(function () {
+        /* open the answers so the visitor lands directly on them */
+        target.querySelectorAll('details').forEach(function (d) { d.open = true; });
+        /* the loading screen locks scrolling, so wait until it has finished */
+        var tries = 0;
+        var timer = setInterval(function () {
+          tries += 1;
+          if (document.documentElement.classList.contains('preloader-active') && tries < 50) return;
+          clearInterval(timer);
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 300);
+        }, 100);
       }
       var groupId = hash.replace('#faq-group-', '');
       navBtns.forEach(function (b) {
@@ -358,6 +374,7 @@
     }
     /* Run after a tick so the browser's own hash scroll has already fired */
     setTimeout(activateHash, 100);
+    window.addEventListener('hashchange', activateHash);
   })();
 </script>
 
@@ -377,61 +394,15 @@
       "default": "#F2EDEC"
     },
     {
-      "type": "select",
-      "id": "header_align",
-      "label": "Header Alignment",
-      "options": [
-        { "value": "left",   "label": "Left" },
-        { "value": "center", "label": "Center" }
-      ],
-      "default": "left"
-    },
-    {
       "type": "header",
-      "content": "Header Text"
-    },
-    {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "Eyebrow",
-      "default": "✦ Support"
-    },
-    {
-      "type": "color",
-      "id": "eyebrow_color",
-      "label": "Eyebrow Color",
-      "default": "#7D0A50"
+      "content": "Title"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
-      "default": "Frequently asked questions."
-    },
-    {
-      "type": "color",
-      "id": "heading_color",
-      "label": "Heading Color",
-      "default": "#2A0A20"
-    },
-    {
-      "type": "color",
-      "id": "heading_italic_color",
-      "label": "Heading Italic Color",
-      "default": "#7D0A50"
-    },
-    {
-      "type": "text",
-      "id": "subtext",
-      "label": "Subtext",
-      "info": "Leave blank to hide.",
-      "default": "Can't find what you're looking for? Reach out to our Concierge."
-    },
-    {
-      "type": "color",
-      "id": "sub_color",
-      "label": "Subtext Color",
-      "default": "#7a6270"
+      "label": "Title",
+      "info": "Shown in small capitals under the picture.",
+      "default": "Frequently asked questions"
     },
     {
       "type": "header",
@@ -441,11 +412,11 @@
       "type": "image_picker",
       "id": "image",
       "label": "Sidebar Image",
-      "info": "Displayed at top of the left sidebar. Leave blank to hide."
+      "info": "Displayed at the top of the left column, cropped to a 2:3 portrait. Leave blank to hide."
     },
     {
       "type": "header",
-      "content": "Sidebar — Contact Note"
+      "content": "Contact Note"
     },
     {
       "type": "richtext",
@@ -462,7 +433,7 @@
     },
     {
       "type": "header",
-      "content": "Sidebar — Button"
+      "content": "Button"
     },
     {
       "type": "text",
@@ -525,14 +496,8 @@
     {
       "type": "color",
       "id": "group_label_color",
-      "label": "Group Label Color",
+      "label": "Title & Group Label Color",
       "default": "#8a7280"
-    },
-    {
-      "type": "color",
-      "id": "divider_color",
-      "label": "Divider Color",
-      "default": "rgba(125, 10, 80,0.12)"
     },
     {
       "type": "color",
